@@ -169,7 +169,7 @@ function init(host, cls, opts = {}) {
   // keep the letters out of the text, so the headline stays readable
   let av = null;
   function computeAvoid() {
-    if (!opts.avoid) return;
+    if (!opts.avoid || innerWidth < 1000) { av = null; return; }
     const r = wrap.getBoundingClientRect();
     let L = 1e9, T = 1e9, Rr = -1e9, B = -1e9;
     for (const sel of opts.avoid) for (const el of document.querySelectorAll(sel)) {
