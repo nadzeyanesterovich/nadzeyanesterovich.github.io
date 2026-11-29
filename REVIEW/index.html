@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free site review skill for Claude and ChatGPT · NProject Studio</title>
+<meta name="description" content="The 13-point website review NProject Studio runs before every redesign. Free skill for Claude and ChatGPT.">
+<meta property="og:title" content="Review any website the way a studio does before a $1,000 redesign">
+<meta property="og:description" content="Free skill for Claude and ChatGPT by Nadya Nesterovich, NProject Studio.">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f1015;--dark:#0b0c10;--bg:#f0f1fa;--bg2:#e6e8f6;--grey:#5d5f6e;--soft:#e2e4ef;--white:#fff;--blue:#1a2ffb;
+    --sans:Satoshi,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:hidden;scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.45;overflow-x:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .pillbtn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
+  .pillbtn:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .pillbtn.sm{height:44px;padding:0 16px}
+  .pb-white{background:var(--white);color:var(--ink)}.pb-white:hover{background:var(--blue);color:#fff}
+  .pb-ink{background:var(--ink);color:#fff}.pb-ink:hover{background:var(--blue)}
+  .pb-soft{background:var(--soft);color:var(--ink)}.pb-soft:hover{background:var(--ink);color:#fff}
+  .pb-line{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}.pb-line:hover{background:var(--ink);color:#fff}
+  header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:28px 72px}
+  .logo{width:44px;display:block;color:#fff}.logo svg{width:100%;fill:currentColor;display:block}
+  .hright{display:flex;gap:8px}
+  .hero{background:var(--dark);color:#fff;min-height:92vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .hero .inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:140px 72px 60px 30.8%}
+  .hero h1{font-weight:500;font-size:clamp(40px,3.6vw,54px);line-height:1.02;letter-spacing:-.03em;max-width:13em}
+  .hero .lede{color:rgba(255,255,255,.78);font-size:clamp(17px,1.25vw,19px);line-height:1.4;max-width:28em;margin-top:22px}
+  .ctas{display:flex;gap:22px;align-items:center;margin-top:30px;flex-wrap:wrap}
+  .ulink{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.5)}
+  .ulink:hover{border-color:#fff}
+  .note{display:flex;gap:12px;align-items:flex-start;background:var(--blue);color:#fff;border-radius:20px 20px 20px 6px;padding:16px 18px;max-width:400px}
+  .note img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+  .note .who{font-size:13.5px;font-weight:700;margin-bottom:2px}.note .who span{font-weight:400;opacity:.75;margin-left:6px}
+  .note p{font-size:15.5px;line-height:1.42}
+  .hero .note{position:absolute;right:72px;top:44%;transform:rotate(2deg)}
+  .marks{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;align-items:center;padding:0 72px 30px;color:rgba(255,255,255,.75);font-family:var(--mono);font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+  .marks span{text-align:center}.marks span:first-child{text-align:left}.marks span:last-child{text-align:right}
+
+  .sec{padding:96px 72px}
+  .h2{font-weight:500;font-size:clamp(34px,3.6vw,54px);line-height:1.03;letter-spacing:-.03em;max-width:16em}
+  .lede2{color:var(--grey);font-size:18px;margin-top:14px;max-width:34em}
+  .tabs{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;margin-top:34px}
+  .tab{height:44px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+  .tab[aria-selected="true"]{background:var(--ink);color:#fff}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+  .step{background:var(--white);border-radius:24px;padding:24px 24px 26px}
+  .step .n{font-family:var(--mono);font-size:12px;color:var(--blue)}
+  .step h3{font-weight:500;font-size:21px;letter-spacing:-.02em;line-height:1.15;margin-top:14px}
+  .step p{font-size:15.5px;color:var(--grey);line-height:1.45;margin-top:8px}
+  .step b{color:var(--ink);font-weight:500}
+  .step .tip{display:block;font-size:13.5px;margin-top:12px;padding-top:12px;border-top:1px solid var(--soft)}
+  .panel[hidden]{display:none}
+
+  .pwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start;margin-top:34px}
+  .prompt{background:var(--white);border-radius:28px;padding:30px 32px;font-size:17px;line-height:1.55;white-space:pre-line}
+  .prompt .fill{color:var(--blue)}
+  .pside p{color:var(--grey);font-size:16px;line-height:1.45}
+  .pside .pillbtn{margin-top:20px}
+
+  .blocks{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+  .blk{border-radius:24px;padding:24px;background:var(--bg2)}
+  .blk h3{font-weight:500;font-size:21px;letter-spacing:-.02em}
+  .blk ol{list-style:none;margin-top:14px;display:grid;gap:9px}
+  .blk li{font-size:15.5px;line-height:1.35;display:grid;grid-template-columns:26px 1fr}
+  .blk li span{font-family:var(--mono);font-size:12px;color:var(--blue);padding-top:2px}
+
+  .end{background:var(--dark);color:#fff;border-radius:32px;margin:0 72px 72px;padding:56px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+  .end p{color:rgba(255,255,255,.75);font-size:17px;margin-top:14px;max-width:30em}
+  .end .ctas{margin-top:0}
+  footer{padding:0 72px 40px;color:var(--grey);font-size:13px}
+
+  @media(max-width:1000px){
+    header{padding:22px}
+    .hero .inner{padding:120px 22px 40px}
+    .hero .note{position:static;transform:none;margin-top:32px}
+    .marks{grid-template-columns:1fr 2fr 1fr;padding:0 22px 22px;font-size:12px}
+    .marks span:nth-child(2),.marks span:nth-child(4){display:none}
+    .sec{padding:64px 18px}
+    .steps,.blocks{grid-template-columns:1fr}
+    .pwrap{grid-template-columns:1fr;gap:20px}
+    .prompt{padding:22px;font-size:16px}
+    .end{margin:0 18px 40px;padding:32px 24px;grid-template-columns:1fr}
+    footer{padding:0 22px 36px}
+    .hright .pillbtn:first-child{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="https://www.nlaunch.site" aria-label="NProject Studio"><svg viewBox="0 0 225 177" aria-hidden="true"><path d="M2.786 103C-12.124 132.5 36.62 174 58.786 175c0 0 43.416-69 62-101.5C139.371 41 88.12.667 65.287 0c0 0-47.59 73.5-62.5 103Z"/><path d="M102.482 105c-14.91 29.5 33.834 71 56 72 0 0 43.416-69 62.001-101.5C239.067 43 187.816 2.667 164.983 2c0 0-47.59 73.5-62.501 103Z"/></svg></a>
+  <div class="hright"><a class="pillbtn sm pb-soft" href="/TEST">Take the test</a><a class="pillbtn sm pb-white" href="/MINI">Free mini-course</a></div>
+</header>
+
+<section class="hero">
+  <div class="inner">
+    <h1>Review any website the way a studio does before a $1,000 redesign.</h1>
+    <p class="lede">A free skill for Claude and ChatGPT. It runs the same 13-point review we use at NProject Studio, and writes what to send the owner so the project sells.</p>
+    <div class="ctas"><a class="pillbtn pb-white" href="/REVIEW/nproject-site-review.zip" download>Download the skill</a><a class="ulink" href="#install">How to install</a></div>
+    <div class="note">
+      <img src="/REVIEW/portrait.jpg" alt="">
+      <div><div class="who">Nadya<span>founder, NProject Studio</span></div><p>Run it on a prospect's site before the first call. Send them the quick wins for free. They'll see how you think before you talk about price.</p></div>
+    </div>
+  </div>
+  <div class="marks"><span>+</span><span>+</span><span>Free, works in Claude and ChatGPT</span><span>+</span><span>+</span></div>
+</section>
+
+<section class="sec" id="install">
+  <h2 class="h2">Install it in two minutes.</h2>
+  <p class="lede2">One file. You install it once, and it works in every new chat.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-t="claude">Claude</button>
+    <button class="tab" role="tab" aria-selected="false" data-t="gpt">ChatGPT</button>
+  </div>
+
+  <div class="panel" id="p-claude">
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Download the skill</h3><p>Save <b>nproject-site-review.zip</b>. Don't unzip it.</p><span class="tip"><a href="/REVIEW/nproject-site-review.zip" download>Download the zip</a></span></div>
+      <div class="step"><span class="n">02</span><h3>Turn on file creation</h3><p>In Claude, open <b>Settings → Capabilities</b> and switch on <b>Code execution and file creation</b>. In newer versions it's called <b>Create and edit files</b>.</p></div>
+      <div class="step"><span class="n">03</span><h3>Drop it into a chat</h3><p>Open a new chat, attach the zip and write <b>"Save this skill"</b>. Click <b>Save</b> on the card Claude shows.</p><span class="tip">No card? Go to <b>Customize → Skills → + → Upload a skill</b> and choose the zip.</span></div>
+      <div class="step"><span class="n">04</span><h3>Paste the prompt</h3><p>Open a new chat, paste the prompt below and fill in the blue parts.</p></div>
+    </div>
+  </div>
+  <div class="panel" id="p-gpt" hidden>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Download the skill</h3><p>Save <b>nproject-site-review.zip</b>. Don't unzip it.</p><span class="tip"><a href="/REVIEW/nproject-site-review.zip" download>Download the zip</a></span></div>
+      <div class="step"><span class="n">02</span><h3>Drop it into a chat</h3><p>Open a new chat, attach the zip and write <b>"Install this skill"</b>. Click <b>Install</b> when ChatGPT offers it.</p><span class="tip">No button? In the sidebar open <b>Plugins → Skills → Create → Upload from your computer</b>.</span></div>
+      <div class="step"><span class="n">03</span><h3>No Skills on your plan?</h3><p>Open <a href="/REVIEW/SKILL.md" target="_blank" rel="noopener">the skill as text</a>, copy all of it and paste it at the start of a new chat. It works the same, just for that one chat.</p></div>
+      <div class="step"><span class="n">04</span><h3>Paste the prompt</h3><p>Open a new chat, paste the prompt below and fill in the blue parts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <h2 class="h2">The prompt.</h2>
+  <div class="pwrap">
+    <div class="prompt" id="prompt">Use the nproject-site-review skill. I'm a designer, and I want to offer this business a redesign for $1,000 or more.
+
+Website: <span class="fill">[link]</span>
+What they sell and to whom: <span class="fill">[for example: boutique villas in Bali to buyers from Europe]</span>
+What the site should make people do: <span class="fill">[book / buy / call / apply]</span>
+Two or three competitors: <span class="fill">[links, if you know them]</span>
+
+Review the site with all 13 principles. Then give me:
+1. Two or three things that already work, so I can open the conversation with them.
+2. The five most expensive problems, each with proof and what it costs the business.
+3. Three quick wins I can send the owner for free today.
+4. A message to the owner, under 120 words, that opens with the most painful problem and offers a 20-minute call. No price in it.
+5. What a $1,000+ project would fix: four or five points tied to the problems, and one number to measure success.</div>
+    <div class="pside">
+      <p>The more you tell it about the business, the sharper the review. Point 4 is the message you send. Point 5 is what you say on the call before you name the price.</p>
+      <button class="pillbtn pb-ink" id="copy">Copy the prompt</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <h2 class="h2">What it checks.</h2>
+  <div class="blocks">
+    <div class="blk"><h3>The first 5 seconds</h3><ol><li><span>01</span>The 5-second test</li><li><span>02</span>One main action</li><li><span>03</span>Clicks to money</li><li><span>04</span>The phone</li></ol></div>
+    <div class="blk"><h3>Trust</h3><ol><li><span>05</span>Proof</li><li><span>06</span>Things nobody can argue with</li><li><span>07</span>The form</li></ol></div>
+    <div class="blk"><h3>The idea</h3><ol><li><span>08</span>The lookalike test</li><li><span>09</span>Show, don't describe</li><li><span>10</span>One visual system</li></ol></div>
+    <div class="blk"><h3>Money</h3><ol><li><span>11</span>The promise gap</li><li><span>12</span>How the price is shown</li><li><span>13</span>The soft step</li></ol></div>
+  </div>
+</section>
+
+<section class="end">
+  <div>
+    <h2 class="h2" style="font-size:clamp(30px,3vw,44px)">Where are you losing your own clients?</h2>
+    <p>Twelve questions, about three minutes. You'll see the step where clients slip away and what it costs you each month.</p>
+  </div>
+  <div class="ctas"><a class="pillbtn pb-white" href="/TEST">Take the test</a><a class="ulink" href="/MINI">Free mini-course</a></div>
+</section>
+<footer>© 2026 NProject Studio. Free to use and share.</footer>
+
+<script>
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+  document.getElementById('p-claude').hidden=t.dataset.t!=='claude';
+  document.getElementById('p-gpt').hidden=t.dataset.t!=='gpt';
+});
+if(/gpt|chatgpt/i.test(location.hash))document.querySelector('[data-t="gpt"]').click();
+const c=document.getElementById('copy');
+c.onclick=()=>navigator.clipboard.writeText(document.getElementById('prompt').innerText).then(()=>{c.textContent='Copied';setTimeout(()=>c.textContent='Copy the prompt',1800)});
+</script>
+</body>
+</html>
