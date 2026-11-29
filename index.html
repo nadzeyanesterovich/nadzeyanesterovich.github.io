@@ -4,7 +4,12 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Satoshi,Arial,sans-serif;background:#0b0c10;color:#fff;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:72px clamp(20px,6vw,96px)}
+body{font-family:Satoshi,Arial,sans-serif;background:#0b0c10;color:#fff;min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,5vw,80px);align-items:center;padding:72px clamp(20px,6vw,96px)}
+.photo{position:relative}
+.photo img{width:100%;max-width:520px;aspect-ratio:1;object-fit:cover;border-radius:32px;display:block;margin-left:auto}
+.photo .tag{position:absolute;left:-24px;bottom:28px;background:#1a2ffb;border-radius:20px 20px 20px 6px;padding:14px 18px;max-width:300px;font-size:15.5px;line-height:1.4;transform:rotate(-2deg)}
+.photo .tag b{display:block;font-size:13.5px;margin-bottom:2px}
+@media(max-width:860px){body{grid-template-columns:1fr}.photo{order:-1}.photo img{max-width:260px;margin:0}.photo .tag{left:150px;bottom:-10px;max-width:220px}}
 h1{font-weight:500;font-size:clamp(36px,4vw,56px);letter-spacing:-.03em;line-height:1.03;max-width:12em}
 .list{display:grid;gap:10px;margin-top:40px;max-width:640px}
 a{display:flex;justify-content:space-between;gap:20px;align-items:center;background:#16171d;border-radius:22px;padding:22px 24px;color:#fff;text-decoration:none;transition:background .2s}
@@ -13,6 +18,7 @@ a b{font-weight:500;font-size:21px;letter-spacing:-.01em}
 a span{color:rgba(255,255,255,.65);font-size:15px;margin-top:4px;display:block}
 footer{margin-top:40px;color:rgba(255,255,255,.4);font-size:13px}
 </style></head><body>
+<main>
 <h1>Free tools for designers by NProject Studio.</h1>
 <div class="list">
 <a href="/TEST/"><div><b>Where are you losing clients?</b><span>12-question test, about 3 minutes</span></div></a>
@@ -20,4 +26,6 @@ footer{margin-top:40px;color:rgba(255,255,255,.4);font-size:13px}
 <a href="/REVIEW/"><div><b>13-point site review skill</b><span>For Claude and ChatGPT</span></div></a>
 </div>
 <footer>© 2026 NProject Studio</footer>
+</main>
+<div class="photo"><img src="/nadya.jpg" alt="Nadya Nesterovich"><div class="tag"><b>Nadya Nesterovich</b>Founder of NProject Studio. 8 years in design, TEDx speaker.</div></div>
 </body></html>
