@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where are you losing clients? A test for designers by NProject Studio</title>
+<meta name="description" content="Twelve questions about how you show your work and how you sell it. Find the step where clients slip away and what to fix first.">
+<meta property="og:title" content="Where are you losing clients?">
+<meta property="og:description" content="A test for designers by Nadya Nesterovich, NProject Studio.">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1015; --dark:#0b0c10; --bg:#f0f1fa; --bg2:#e6e8f6; --grey:#5d5f6e; --soft:#e2e4ef; --white:#fff; --blue:#1a2ffb;
+    --sans:Satoshi,Geist,"Helvetica Neue",Arial,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:hidden}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.45;overflow-x:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+  .pillbtn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s}
+  .pillbtn:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .pillbtn.sm{height:44px;padding:0 16px}
+  .pb-white{background:var(--white);color:var(--ink)}
+  .pb-white:hover{background:var(--blue);color:#fff}
+  .pb-ink{background:var(--ink);color:#fff}
+  .pb-ink:hover{background:var(--blue)}
+  .pb-soft{background:var(--soft);color:var(--ink)}
+  .pb-soft:hover{background:var(--ink);color:#fff}
+  .pb-line{box-shadow:inset 0 0 0 1px var(--ink);color:var(--ink)}
+  .pb-line:hover{background:var(--ink);color:#fff}
+
+  header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:28px 72px;pointer-events:none}
+  header > *{pointer-events:auto}
+  .logo{width:44px;display:block;transition:color .3s}
+  .logo svg{width:100%;fill:currentColor;display:block}
+  body.dark-top .logo{color:#fff}
+  .hright{display:flex;gap:8px}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--blue);z-index:30;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+
+  .screen{display:none}.screen.on{display:block}
+
+  /* intro, dark like the studio hero */
+  .hero{background:var(--dark);color:#fff;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .hero .inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:140px 72px 60px 30.8%}
+  .hero h1{font-weight:500;font-size:clamp(40px,3.6vw,54px);line-height:1.02;letter-spacing:-.03em;max-width:12em}
+  .hero p.lede{color:rgba(255,255,255,.78);font-size:clamp(17px,1.25vw,19px);line-height:1.4;max-width:27em;margin-top:22px}
+  .hero .ctas{display:flex;gap:22px;align-items:center;margin-top:30px;flex-wrap:wrap}
+  .ulink{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.5)}
+  .ulink:hover{border-color:#fff}
+  .hero .fine{color:rgba(255,255,255,.5);font-size:13.5px;margin-top:22px;max-width:30em;line-height:1.4}
+  .note{display:flex;gap:12px;align-items:flex-start;background:var(--blue);color:#fff;border-radius:20px 20px 20px 6px;padding:16px 18px;max-width:420px}
+  .note img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+  .note .who{font-size:13.5px;font-weight:700;margin-bottom:2px}
+  .note .who span{font-weight:400;opacity:.75;margin-left:6px}
+  .note p{font-size:15.5px;line-height:1.42}
+  .note .src{display:block;font-size:12.5px;opacity:.75;margin-top:8px}
+  .hero .note{position:absolute;right:72px;top:46%;transform:rotate(2deg)}
+  .marks{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;align-items:center;padding:0 72px 30px;color:rgba(255,255,255,.75);font-family:var(--mono);font-size:17px;letter-spacing:.04em;text-transform:uppercase}
+  .marks span{text-align:center}
+  .marks span:first-child{text-align:left}.marks span:last-child{text-align:right}
+
+  /* light screens */
+  .page{padding:130px 72px 100px}
+  .qpage{min-height:100vh;padding:104px 72px 40px;display:flex;flex-direction:column}
+  .qtop{display:flex;align-items:center;gap:16px;font-size:15px;color:var(--grey);margin-bottom:26px}
+  .qtop b{color:var(--ink);font-weight:500}
+  .dots{display:flex;gap:4px}
+  .dots i{width:18px;height:4px;border-radius:4px;background:var(--soft)}
+  .dots i.done{background:var(--ink)}
+  .dots i.now{background:var(--blue)}
+  .qgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:start}
+  .qtext{font-weight:500;font-size:clamp(28px,2.7vw,42px);line-height:1.06;letter-spacing:-.03em;max-width:17em}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}
+  .opt{display:flex;gap:14px;align-items:flex-start;text-align:left;background:var(--white);border-radius:22px;padding:20px 22px;min-height:96px;font-size:17px;line-height:1.32;transition:background .15s,color .15s}
+  .opt .k{font-family:var(--mono);font-size:12px;color:var(--grey);flex:none;padding-top:3px}
+  .opt:hover{background:var(--ink);color:#fff}
+  .opt:hover .k{color:rgba(255,255,255,.6)}
+  .opts.locked .opt{cursor:default;background:var(--white);color:#a3a5b3}
+  .opts.locked .opt .k{color:#c3c5d1}
+  .opts.locked .opt.sel{background:var(--ink);color:#fff}
+  .opts.locked .opt.sel .k{color:rgba(255,255,255,.6)}
+  .side{padding-top:8px;opacity:0;transform:translateY(10px);transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+  .side.show{opacity:1;transform:none;pointer-events:auto}
+  .side .pillbtn{margin-top:18px}
+
+  .narrow{max-width:760px}
+  .h2{font-weight:500;font-size:clamp(34px,3.8vw,56px);line-height:1.03;letter-spacing:-.03em}
+  .lede2{color:var(--grey);font-size:18px;margin-top:16px;max-width:30em}
+  .field{margin-top:22px}
+  .field label{display:block;font-size:15px;color:var(--grey);margin-bottom:8px}
+  .field input{width:100%;max-width:520px;height:56px;border-radius:999px;border:0;background:var(--white);padding:0 24px;font:inherit;font-size:17px;color:var(--ink);outline:none;box-shadow:inset 0 0 0 1px transparent;transition:box-shadow .2s}
+  .field input:focus{box-shadow:inset 0 0 0 1.5px var(--blue)}
+  .field input::placeholder{color:#a3a5b3}
+  .err{color:#d6262b;font-size:14px;min-height:20px;margin-top:12px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .fine2{font-size:13.5px;color:var(--grey);margin-top:18px;max-width:34em}
+
+  /* side note before an answer */
+  .side{opacity:1;transform:none;pointer-events:auto}
+  .side .note.wait{background:var(--white);color:var(--grey)}
+  .side .note.wait .who{color:var(--ink)}
+  .side #next{visibility:hidden}
+  .side.show #next{visibility:visible}
+
+  /* calculator */
+  .cgrid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:start;margin-top:8px}
+  .calcpage{min-height:100vh;padding:104px 72px 40px}
+  .answer{background:var(--blue);color:#fff;border-radius:28px;padding:30px}
+  .answer .t{font-size:16px;opacity:.8}
+  .answer .big{font-weight:500;font-size:clamp(48px,5vw,72px);letter-spacing:-.04em;line-height:1;margin:8px 0 22px;font-variant-numeric:tabular-nums}
+  .answer .line{display:flex;justify-content:space-between;gap:16px;align-items:baseline;border-top:1px solid rgba(255,255,255,.25);padding:14px 0 0;margin-top:14px;font-size:16px}
+  .answer .line b{font-weight:500;font-size:26px;letter-spacing:-.02em;white-space:nowrap}
+  .answer .empty{font-size:17px;line-height:1.4;opacity:.85}
+  .answer .fine3{font-size:12.5px;opacity:.65;margin-top:18px}
+
+  /* result */
+  .res{min-height:100vh;padding:96px 72px 40px}
+  .bento{display:grid;grid-template-columns:1.15fr 1.1fr .9fr;gap:12px}
+  .c{border-radius:28px;padding:28px 30px;background:var(--white)}
+  .c-diag{grid-row:1/3;display:flex;flex-direction:column}
+  .c-money{grid-column:2/4;background:var(--blue);color:#fff}
+  .c-skill{grid-column:2/3}
+  .c-mini{grid-column:3/4;background:var(--dark);color:#fff;display:flex;flex-direction:column}
+  .lab{font-size:15px;color:var(--grey)}
+  .c-money .lab,.c-mini .lab{color:rgba(255,255,255,.7)}
+  .leakname{font-weight:500;font-size:clamp(40px,4.4vw,68px);line-height:.98;letter-spacing:-.04em;margin-top:8px}
+  .why{font-size:18px;line-height:1.4;margin-top:18px}
+  .week{margin-top:18px;background:var(--bg);border-radius:20px;padding:18px 20px}
+  .week b{display:block;font-size:15px;font-weight:700;margin-bottom:4px}
+  .week span{font-size:16px;line-height:1.4}
+  .scores{margin-top:auto;padding-top:22px;display:grid;gap:12px}
+  .score .row{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--grey)}
+  .score .row b{color:var(--ink);font-weight:500;font-size:22px;font-variant-numeric:tabular-nums}
+  .score .track{height:6px;background:var(--bg2);border-radius:6px;margin-top:4px;overflow:hidden}
+  .score .fill{height:100%;width:0;background:var(--blue);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+  .mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:14px}
+  .mrow .v{font-weight:500;font-size:clamp(34px,3.4vw,52px);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+  .mrow .t{color:rgba(255,255,255,.75);font-size:15px;margin-top:8px;max-width:14em}
+  .nomoney{font-size:18px;line-height:1.4;margin-top:10px;max-width:30em}
+  .nomoney button{text-decoration:underline;text-underline-offset:3px}
+  .h3{font-weight:500;font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-top:6px}
+  .steps{list-style:none;margin-top:16px;display:grid;gap:10px;counter-reset:s}
+  .steps li{counter-increment:s;display:grid;grid-template-columns:22px 1fr;font-size:15px;line-height:1.4;color:var(--grey)}
+  .steps li:before{content:counter(s);font-family:var(--mono);font-size:12px;color:var(--blue);padding-top:2px}
+  .steps b{color:var(--ink);font-weight:500}
+  .ptext{background:var(--bg);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.45;margin-top:12px;color:var(--ink)}
+  .c .actions{margin-top:16px;gap:8px}
+  .c .pillbtn{height:44px;padding:0 16px;font-size:12px}
+  .glink{display:inline-block;margin-top:14px;font-size:14px;color:var(--grey)}
+  .c-mini p{color:rgba(255,255,255,.78);font-size:16px;line-height:1.42;margin:12px 0 22px}
+  .c-mini .pillbtn{margin-top:auto;align-self:flex-start}
+  .retake{margin-top:22px;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--grey);border-bottom:1px solid var(--grey);padding-bottom:3px}
+  .retake:hover{color:var(--ink);border-color:var(--ink)}
+  footer{padding:28px 72px 40px;color:var(--grey);font-size:13px}
+
+  @media(max-width:1000px){
+    header{padding:22px 22px}
+    .hero .inner{padding:120px 22px 40px}
+    .hero .note{position:static;transform:none;margin-top:36px}
+    .marks{grid-template-columns:1fr 2fr 1fr;padding:0 22px 22px;font-size:13px}
+    .marks span:nth-child(2),.marks span:nth-child(4){display:none}
+    .page{padding:110px 22px 70px}
+    .qpage,.calcpage,.res{padding:88px 18px 32px}
+    .qpage{min-height:0;padding-bottom:300px}
+    .qtop{margin-bottom:16px;flex-wrap:wrap;gap:10px}
+    .dots i{width:12px}
+    .qgrid,.cgrid{grid-template-columns:1fr;gap:20px}
+    .qtext{font-size:27px}
+    .opts{grid-template-columns:1fr;gap:8px;margin-top:20px}
+    .opt{min-height:0;padding:15px 18px;font-size:16px;border-radius:18px}
+    .side{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);padding:14px 16px 18px;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(15,16,21,.14);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+    .side.show{transform:none}
+    .side .note{max-width:none}
+    .side .note p{font-size:15px}
+    .side #next{width:100%;justify-content:center;margin-top:12px}
+    .bento{grid-template-columns:1fr}
+    .c-diag,.c-money,.c-skill,.c-mini{grid-column:auto;grid-row:auto}
+    .c{padding:24px 22px;border-radius:24px}
+    .mrow{grid-template-columns:1fr;gap:18px}
+    .answer{padding:24px 22px}
+    .calcpage .field{margin-top:14px}
+    .calcpage .field input{height:50px}
+    .answer .big{font-size:48px;margin:6px 0 14px}
+    footer{padding:24px 22px 36px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="dark-top">
+<div class="progress" id="bar"></div>
+<header>
+  <a class="logo" href="https://www.nlaunch.site" aria-label="NProject Studio"><svg viewBox="0 0 225 177" aria-hidden="true"><path d="M2.786 103C-12.124 132.5 36.62 174 58.786 175c0 0 43.416-69 62-101.5C139.371 41 88.12.667 65.287 0c0 0-47.59 73.5-62.5 103Z"/><path d="M102.482 105c-14.91 29.5 33.834 71 56 72 0 0 43.416-69 62.001-101.5C239.067 43 187.816 2.667 164.983 2c0 0-47.59 73.5-62.501 103Z"/></svg></a>
+  <div class="hright"><a class="pillbtn sm pb-soft" href="/MINI">Free mini-course</a></div>
+</header>
+
+<section class="screen on" id="s-intro">
+  <div class="hero">
+    <div class="inner">
+      <h1>Where are you losing clients?</h1>
+      <p class="lede">Twelve questions about how you show your work and how you sell it. Find the step where clients slip away, what it costs you each month, and the first thing to fix.</p>
+      <div class="ctas"><button class="pillbtn pb-white" id="start">Start the test</button></div>
+      <p class="fine">Made by Nadya Nesterovich, founder of NProject Studio. Our team has worked on projects for Audi, Porsche, Cartier, Rolex, Sony Pictures, Pixar, etc.</p>
+      <div class="note">
+        <img src="/TEST/portrait.jpg" alt="">
+        <div><div class="who">Nadya<span>just now</span></div><p>After every answer I'll leave you a note like this one. Most designers have never heard these.</p></div>
+      </div>
+    </div>
+    <div class="marks"><span>+</span><span>+</span><span>12 questions, about 3 minutes</span><span>+</span><span>+</span></div>
+  </div>
+</section>
+
+<section class="screen" id="s-q">
+  <div class="qpage">
+    <div class="qtop"><b id="qn"></b><span class="dots" id="dots"></span><span id="qpart"></span></div>
+    <div class="qgrid">
+      <div>
+        <h2 class="qtext" id="qtext"></h2>
+        <div class="opts" id="opts"></div>
+      </div>
+      <div class="side" id="side">
+        <div class="note" id="qnote">
+          <img src="/TEST/portrait.jpg" alt="">
+          <div><div class="who">Nadya<span id="qwhen">waiting</span></div><p id="facttext"></p><span class="src" id="factsrc"></span></div>
+        </div>
+        <button class="pillbtn pb-ink" id="next">Next question</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="s-email">
+  <div class="page narrow">
+    <h2 class="h2">Half done. The next six questions are about money.</h2>
+    <p class="lede2">Leave your email to see them and your full result.</p>
+    <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@studio.com"></div>
+    <div class="err" id="eerr"></div>
+    <div class="actions"><button class="pillbtn pb-ink" id="unlock">Show the next questions</button></div>
+    <p class="fine2">You'll also get one short email a week about selling design for more, and an invite to my free three-day mini-course. Unsubscribe in one click.</p>
+  </div>
+</section>
+
+<section class="screen" id="s-num">
+  <div class="calcpage">
+    <h2 class="h2" style="max-width:14em">Three numbers, and you'll see what this costs you each month.</h2>
+    <div class="cgrid">
+      <div>
+        <div class="field"><label for="n1">Client requests you get per month</label><input id="n1" type="number" min="0" inputmode="numeric" placeholder="6"></div>
+        <div class="field"><label for="n2">Your average project price, in dollars</label><input id="n2" type="number" min="0" inputmode="numeric" placeholder="600"></div>
+        <div class="field"><label for="n3">Out of ten requests, how many pay you</label><input id="n3" type="number" min="0" max="10" inputmode="numeric" placeholder="2"></div>
+      </div>
+      <div class="answer" id="answer" aria-live="polite">
+        <div class="empty" id="aempty">Type your numbers on the left. Your answer shows up here as you type.</div>
+        <div id="afull" style="display:none">
+          <div class="t">You make about this from design each month</div>
+          <div class="big" id="a1"></div>
+          <div class="line"><span>If one more client out of ten says yes</span><b id="a2"></b></div>
+          <div class="line"><span>If the same clients pay 20% more</span><b id="a3"></b></div>
+          <div class="fine3">Simple math on your numbers. It's not a prediction.</div>
+        </div>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:28px"><button class="pillbtn pb-ink" id="show">See my full result</button><button class="pillbtn pb-line" id="skip">Skip the numbers</button></div>
+  </div>
+</section>
+
+<section class="screen" id="s-res">
+  <div class="res">
+    <div class="bento">
+      <div class="c c-diag">
+        <div class="lab" id="rstep"></div>
+        <h2 class="leakname" id="rname"></h2>
+        <p class="why" id="rwhy"></p>
+        <div class="week"><b>Do this week</b><span id="rtodo"></span></div>
+        <div class="scores">
+          <div class="score"><div class="row"><span>How clients see your value</span><b id="vval">0</b></div><div class="track"><div class="fill" id="vfill"></div></div></div>
+          <div class="score"><div class="row"><span>How you sell it</span><b id="sval">0</b></div><div class="track"><div class="fill" id="sfill"></div></div></div>
+        </div>
+        <div><button class="retake" id="retake">Take the test again</button></div>
+      </div>
+      <div class="c c-money">
+        <div class="lab">What it means on your numbers, per month</div>
+        <div class="mrow" id="mrow">
+          <div><div class="v" id="m1"></div><div class="t">what you make now</div></div>
+          <div><div class="v" id="m2"></div><div class="t">if one more client out of ten says yes</div></div>
+          <div><div class="v" id="m3"></div><div class="t">if the same clients pay 20% more</div></div>
+        </div>
+        <p class="nomoney" id="nomoney">You skipped the numbers. <button id="addnums">Add them</button> to see what this costs you each month.</p>
+      </div>
+      <div class="c c-skill">
+        <div class="lab">Free tool</div>
+        <h3 class="h3">My 13-point site review, as a skill for Claude or ChatGPT</h3>
+        <p class="why" style="font-size:16px;margin-top:10px;color:var(--grey)">Paste a client's link, and it shows where the business loses money and writes the message that sells a $1,000+ redesign.</p>
+        <ol class="steps">
+          <li><span><b>Download</b> the skill.</span></li>
+          <li><span><b>Drop it into a chat</b> with Claude or ChatGPT and save it.</span></li>
+          <li><span><b>Paste the prompt</b>, tuned to your result.</span></li>
+        </ol>
+        <div class="ptext" id="ptext" hidden></div>
+        <div class="actions"><a class="pillbtn pb-ink" href="/REVIEW/nproject-site-review.zip" download>Download the skill</a><button class="pillbtn pb-line" id="copy">Copy the prompt</button></div>
+        <a class="glink" href="/REVIEW" target="_blank" rel="noopener">Step-by-step install guide</a>
+      </div>
+      <div class="c c-mini">
+        <div class="lab">Free mini-course, 3 days</div>
+        <h3 class="h3" style="font-size:28px">Fix all five steps in three days.</h3>
+        <p>Three short videos, one a day: where the client's money is, why the idea matters more than pixels, and what to say so a $1,000+ price sounds obvious.</p>
+        <a class="pillbtn pb-white" id="minilink" href="/MINI">Save my free seat</a>
+      </div>
+    </div>
+  </div>
+</section>
+<footer id="foot">© 2026 NProject Studio</footer>
+
+<script>
+const ACTION = 'https://assets.mailerlite.com/jsonp/2727971/forms/205397831145490407/subscribe';
+const Q = [
+ {p:1,step:1,t:'A new client writes: "How much for a website?" What do you send first?',o:['A price','My portfolio and a price','A few questions about their business','A short review of their current site: where it\'s losing customers'],f:'On a sales call, the person who talks more is in the weaker position. The best first reply isn\'t a price. It\'s a question.',s:''},
+ {p:1,step:1,t:'Before you start designing, do you know where your client\'s business loses money?',o:['No, I design what they ask for','I have a guess','I ask them','I check it: count the clicks to pay, test the first screen on real people'],f:'About 70 out of 100 online shoppers leave without paying, and the checkout design is often the only reason.',s:'Baymard Institute, 14 years of usability testing'},
+ {p:1,step:3,t:'How do you present your price?',o:['One number','An hourly rate','Two options','Three packages, each showing what changes for the client\'s business'],f:'When The Economist added one option that nobody bought, the share of people choosing the expensive plan jumped from 32% to 84%.',s:'Dan Ariely, The Economist subscription experiment'},
+ {p:1,step:3,t:'What does a client see of your process?',o:['Only the final design','The final design and a couple of versions','References and the directions I tried','Research, references, rejected directions and why I chose this one'],f:'The same work was rated 36% higher when people believed it took 9 hours by hand instead of 1 hour on a computer.',s:'The labor illusion, Harvard Business School research'},
+ {p:1,step:2,t:'How do you make a client different from their competitors?',o:['I make it look nicer than theirs','I follow current design trends','I look at competitors and find what nobody else says','I build one idea for this business, often two meanings in one image'],f:'In 2024, a banana taped to a wall sold for $6.2 million at Sotheby\'s. Nobody paid for the banana. They paid for the idea.',s:'Maurizio Cattelan, "Comedian", Sotheby\'s New York'},
+ {p:1,step:2,t:'How do you use AI in your work?',o:['I don\'t, I\'m afraid the result will look generic','For small things: texts, ideas, images','I build full concepts with it, then fix them by hand','It does the routine, and I spend my time on the idea and the business'],f:'AI builds from the average of everything it has seen. That\'s why AI sites look alike, and why the idea is the part clients still pay a human for.',s:''},
+ {p:2,step:4,t:'On your first call with a client, who talks more?',o:['Me, I present my work','About equal','The client, I mostly ask questions','The client, and I know their problem, its cost and what they want before we talk about design'],f:'When the client explains why they need it, you don\'t have to convince them. Your job on a call is questions, not a presentation.',s:''},
+ {p:2,step:4,t:'When do you say the price?',o:['In the first message','In the proposal I send after the call','When the client has agreed on the problem and what they want','After the client has said yes three times: to the problem, the goal and the approach'],f:'When the price comes last, it isn\'t a shock. It\'s the final detail of a decision the client has already made.',s:''},
+ {p:2,step:4,t:'What does your price look like?',o:['Hourly','A range, like $800–1,200','A round number, like $1,000','A precise number, like $1,180'],f:'People counter less aggressively when a first price is precise. They assume you actually calculated it.',s:'Negotiation research, Harvard Program on Negotiation'},
+ {p:2,step:5,t:'A client says "it\'s too expensive". What do you do?',o:['Give a discount','Cut the scope right away','Explain again what they get','Ask "how much more than you expected?" and offer two versions'],f:'After a client has agreed to everything else, "too expensive" is usually a negotiation, not a no.',s:''},
+ {p:2,step:5,t:'When do you start working?',o:['Before any payment','After a promise to pay','After 50% upfront','After payment or a deposit, every time'],f:'Even a small deposit turns "maybe" into a decision. No payment, no start.',s:''},
+ {p:2,step:5,t:'A client says "I\'ll think about it". What happens next?',o:['I wait for them to write','I follow up in a week','I lower the price','I ask what exactly they want to think through, send it, and agree on a date'],w:[0,1,0,3],f:'"I\'ll think about it" almost always hides one question the client didn\'t ask. Find it, and the deal moves.',s:''}
+];
+
+const R = {
+ 1:{step:'where the money leaks',name:'The Money Blind Spot',why:'You design what clients ask for, but you don\'t see where their business loses money. So they compare you on price, not on what you can give back.',todo:'Pick one client site. Count the clicks it takes to pay or book, and show the first screen to 3 people for 5 seconds.',focus:'where the business loses money: the first 5 seconds, the clicks it takes to pay or book, and the main button'},
+ 2:{step:'the idea',name:'The Lookalike',why:'Your work is good, but it looks like everyone else\'s. And that\'s the version AI can make for $20.',todo:'Open 10 competitor sites in one niche, copy their first-screen headlines, and find the one thing nobody says.',focus:'the lookalike test: compare the first screen with 5 competitors and find what nobody in this niche says'},
+ 3:{step:'packaging the value',name:'The One-Price Trap',why:'You send one price and only the final design. The client has nothing to compare it with and no idea how much thinking is behind it.',todo:'Turn your next quote into three packages, and add one slide with your research and the directions you rejected.',focus:'the promise gap and how the price and packages are shown'},
+ 4:{step:'the call and the price',name:'The Early Price',why:'You name the price before the client has decided they want to work with you. So the number becomes the whole conversation.',todo:'On your next call, don\'t say the price until the client has agreed on the problem, the goal and the approach.',focus:'what the site makes a client believe before the first call, so the price isn\'t the first thing we talk about'},
+ 5:{step:'the close',name:'The Open Door',why:'Clients say yes, then disappear, ask for discounts, or start without paying. The deal was there, and it walked out.',todo:'Write your answers to "too expensive" and "I\'ll think about it" before your next call, and don\'t start anything without a deposit.',focus:'trust and proof: what would make a client who already said yes actually pay'}
+};
+
+
+const PROMPT=`Use the nproject-site-review skill. I'm a designer, and I want to offer this business a redesign for $1,000 or more.
+
+Website: [link]
+What they sell and to whom: [for example: boutique villas in Bali to buyers from Europe]
+What the site should make people do: [book / buy / call / apply]
+Two or three competitors: [links, if you know them]
+
+Review the site with all 13 principles, and pay extra attention to {focus}. Then give me:
+1. Two or three things that already work, so I can open the conversation with them.
+2. The five most expensive problems, each with proof and what it costs the business.
+3. Three quick wins I can send the owner for free today.
+4. A message to the owner, under 120 words, that opens with the most painful problem and offers a 20-minute call. No price in it.
+5. What a $1,000+ project would fix: four or five points tied to the problems, and one number to measure success.`;
+const $=id=>document.getElementById(id);
+let i=0, ans=[], email='';
+const pre=new URLSearchParams(location.search).get('email'); if(pre&&pre.includes('@')&&!pre.includes('{$')){email=pre;$('email').value=pre}
+
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');document.body.classList.toggle('dark-top',id==='s-intro');$('foot').style.display=id==='s-intro'?'none':'block';window.scrollTo({top:0})}
+show('s-intro');
+function renderQ(){
+  const q=Q[i];show('s-q');
+  $('qn').textContent='Question '+(i+1)+' of 12';$('qpart').textContent=q.p===1?'How clients see your value':'How you sell it';
+  $('dots').innerHTML=Q.map((_,k)=>'<i class="'+(k<i?'done':k===i?'now':'')+'"></i>').join('');
+  $('qnote').classList.add('wait');$('qwhen').textContent='waiting';$('facttext').textContent='Pick the answer closest to what you do now. Then I\'ll tell you something most designers don\'t know.';$('factsrc').textContent='';
+  $('qtext').textContent=q.t;
+  const o=$('opts');o.innerHTML='';o.classList.remove('locked');
+  q.o.forEach((txt,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="k">0'+(k+1)+'</span><span></span>';b.lastChild.textContent=txt;b.onclick=()=>pick(k,b);o.appendChild(b)});
+  $('side').classList.remove('show');
+  $('bar').style.width=(i/12*100)+'%';
+}
+function pick(k,b){
+  const o=$('opts');if(o.classList.contains('locked'))return;
+  o.classList.add('locked');b.classList.add('sel');
+  const q=Q[i];ans[i]=q.w?q.w[k]:k;
+  $('facttext').textContent=q.f;$('factsrc').textContent=q.s||'';$('qnote').classList.remove('wait');$('qwhen').textContent='just now';
+  $('side').classList.add('show');
+  $('bar').style.width=((i+1)/12*100)+'%';
+  if(window.innerWidth<1000)setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'center'}),80);
+}
+document.addEventListener('keydown',e=>{
+  if(!$('s-q').classList.contains('on'))return;
+  const n=parseInt(e.key);const btns=$('opts').children;
+  if(n>=1&&n<=4&&btns[n-1])btns[n-1].click();
+  if(e.key==='Enter'&&$('side').classList.contains('show'))$('next').click();
+});
+$('start').onclick=()=>{i=0;ans=[];renderQ()};
+$('next').onclick=()=>{i++; if(i===6&&!email){show('s-email');return} if(i<12)renderQ(); else show('s-num')};
+$('unlock').onclick=()=>{
+  const v=$('email').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('eerr').textContent='That email doesn\'t look right. Check it and try again.';return}
+  email=v;$('eerr').textContent='';send({});renderQ();
+};
+function score(){
+  const st={1:[],2:[],3:[],4:[],5:[]};Q.forEach((q,k)=>st[q.step].push(ans[k]??0));
+  let worst=1,wv=9;[1,2,3,4,5].forEach(s=>{const a=st[s].reduce((x,y)=>x+y,0)/(st[s].length*3);if(a<wv){wv=a;worst=s}});
+  const pct=(a,b)=>Math.round(ans.slice(a,b).reduce((x,y)=>x+(y||0),0)/((b-a)*3)*100);
+  return {worst,value:pct(0,6),sales:pct(6,12)};
+}
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function result(withNums){
+  const r=score(),d=R[r.worst];
+  $('rstep').textContent='Where you lose the most: '+d.step;
+  $('rname').textContent=d.name;$('rwhy').textContent=d.why;$('rtodo').textContent=d.todo;$('ptext').textContent=PROMPT.replace('{focus}',d.focus);
+  $('vval').textContent=r.value;$('sval').textContent=r.sales;
+  const n1=+$('n1').value,n2=+$('n2').value,n3=Math.min(10,+$('n3').value);
+  const has=withNums&&n1>0&&n2>0;
+  if(has){const c=calc();$('m1').textContent=fmt(c.now);$('m2').textContent='+'+fmt(c.more);$('m3').textContent='+'+fmt(c.pay)}
+  $('mrow').style.display=has?'grid':'none';$('nomoney').style.display=has?'none':'block';
+  $('minilink').href='/MINI?email='+encodeURIComponent(email);
+  $('bar').style.width='100%';
+  show('s-res');
+  setTimeout(()=>{$('vfill').style.width=r.value+'%';$('sfill').style.width=r.sales+'%'},250);
+  send({test_result:d.name,value_score:r.value,sales_score:r.sales,requests:n1||'',project_price:n2?('$'+n2):'',close_rate:n3||''});
+}
+function calc(){const n1=+$('n1').value,n2=+$('n2').value,n3=Math.min(10,Math.max(0,+$('n3').value));const now=n1*n2*(n3/10);return{ok:n1>0&&n2>0,now,more:n1*n2*0.1,pay:now*0.2}}
+function live(){const c=calc();$('aempty').style.display=c.ok?'none':'block';$('afull').style.display=c.ok?'block':'none';if(c.ok){$('a1').textContent=fmt(c.now);$('a2').textContent='+'+fmt(c.more);$('a3').textContent='+'+fmt(c.pay)}}
+['n1','n2','n3'].forEach(k=>$(k).addEventListener('input',live));
+$('addnums').onclick=()=>{show('s-num');live()};
+$('show').onclick=()=>result(true);
+$('skip').onclick=()=>result(false);
+$('retake').onclick=()=>{i=0;ans=[];$('bar').style.width='0';show('s-intro')};
+$('copy').onclick=()=>{navigator.clipboard.writeText($('ptext').textContent).then(()=>{$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy the prompt',1800)})};
+function send(extra){
+  if(!email||ACTION.includes('FORM_ID'))return;
+  const p=new URLSearchParams();p.append('fields[email]',email);
+  Object.entries(extra).forEach(([k,v])=>{if(v!==''&&v!=null)p.append('fields['+k+']',v)});
+  p.append('ml-submit','1');p.append('anticsrf','true');
+  fetch(ACTION,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).catch(()=>{});
+}
+</script>
+</body>
+</html>
