@@ -117,6 +117,13 @@
   .back:hover{color:var(--ink)}
   .back[hidden]{display:none}
   .opt.sel{background:var(--ink);color:#fff}
+  .stepper{position:relative;max-width:520px}
+  .stepper input{padding-right:64px}
+  .arrows{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:3px}
+  .arr{width:40px;height:20px;border-radius:999px;background:var(--soft);display:grid;place-items:center;transition:background .15s}
+  .arr svg{width:11px;height:8px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .arr:hover{background:var(--ink)}.arr:hover svg{stroke:#fff}
+  .arr:active{background:var(--blue)}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-width:520px}
   .chip{height:36px;padding:0 14px;border-radius:999px;background:var(--soft);font-size:14.5px;color:var(--ink);transition:background .15s,color .15s}
   .chip:hover{background:var(--ink);color:#fff}
@@ -265,9 +272,9 @@
     <h2 class="h2" style="max-width:14em;margin-top:28px">Three numbers, and you'll see what this costs you each month.</h2>
     <div class="cgrid">
       <div>
-        <div class="field"><label for="n1">Client requests you get per month</label><input id="n1" type="text" inputmode="numeric" autocomplete="off" placeholder="6"><div class="chips"><button type="button" class="chip" data-for="n1" data-v="2">2</button><button type="button" class="chip" data-for="n1" data-v="5">5</button><button type="button" class="chip" data-for="n1" data-v="10">10</button><button type="button" class="chip" data-for="n1" data-v="20">20</button></div></div>
+        <div class="field"><label for="n1">Client requests you get per month</label><div class="stepper"><input id="n1" type="text" inputmode="numeric" autocomplete="off" placeholder="6"><div class="arrows"><button type="button" class="arr" data-step="n1" data-d="1" aria-label="More"><svg viewBox="0 0 12 8"><path d="M1 7l5-5 5 5"/></svg></button><button type="button" class="arr" data-step="n1" data-d="-1" aria-label="Less"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div></div></div>
         <div class="field"><label for="n2">Your average project price, in dollars</label><input id="n2" type="text" inputmode="numeric" autocomplete="off" placeholder="600"><div class="chips"><button type="button" class="chip" data-for="n2" data-v="300">$300</button><button type="button" class="chip" data-for="n2" data-v="500">$500</button><button type="button" class="chip" data-for="n2" data-v="1000">$1,000</button><button type="button" class="chip" data-for="n2" data-v="2000">$2,000</button><button type="button" class="chip" data-for="n2" data-v="5000">$5,000</button></div></div>
-        <div class="field"><label for="n3">Out of ten requests, how many pay you</label><input id="n3" type="text" inputmode="numeric" autocomplete="off" placeholder="2"><div class="chips"><button type="button" class="chip" data-for="n3" data-v="1">1</button><button type="button" class="chip" data-for="n3" data-v="2">2</button><button type="button" class="chip" data-for="n3" data-v="3">3</button><button type="button" class="chip" data-for="n3" data-v="5">5</button></div></div>
+        <div class="field"><label for="n3">Out of ten requests, how many pay you</label><div class="stepper"><input id="n3" type="text" inputmode="numeric" autocomplete="off" placeholder="2"><div class="arrows"><button type="button" class="arr" data-step="n3" data-d="1" aria-label="More"><svg viewBox="0 0 12 8"><path d="M1 7l5-5 5 5"/></svg></button><button type="button" class="arr" data-step="n3" data-d="-1" aria-label="Less"><svg viewBox="0 0 12 8"><path d="M1 1l5 5 5-5"/></svg></button></div></div></div>
       </div>
       <div class="answer" id="answer" aria-live="polite">
         <div class="empty" id="aempty">Type your numbers on the left. Your answer shows up here as you type.</div>
@@ -436,6 +443,8 @@ function calc(){const n1=num('n1'),n2=num('n2'),n3=Math.min(10,num('n3'));const 
 function live(){const c=calc();$('aempty').style.display=c.ok?'none':'block';$('afull').style.display=c.ok?'block':'none';if(c.ok){$('a1').textContent=fmt(c.now);$('a2').textContent='+'+fmt(c.more);$('a3').textContent='+'+fmt(c.pay)}}
 ['n1','n2','n3'].forEach(k=>$(k).addEventListener('input',()=>{$(k).value=$(k).value.replace(/[^0-9]/g,'');if(k==='n3'&&+$(k).value>10)$(k).value='10';markChips();live()}));
 function markChips(){document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',$(c.dataset.for).value===c.dataset.v))}
+document.querySelectorAll('.arr').forEach(b=>b.onclick=()=>{const k=b.dataset.step,max=k==='n3'?10:999;$(k).value=Math.min(max,Math.max(0,num(k)+(+b.dataset.d)));live()});
+['n1','n3'].forEach(k=>$(k).addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();$(k).value=Math.min(k==='n3'?10:999,Math.max(0,num(k)+(e.key==='ArrowUp'?1:-1)));live()}}));
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$(c.dataset.for).value=c.dataset.v;markChips();live()});
 $('addnums').onclick=()=>{show('s-num');live()};
 $('show').onclick=()=>result(true);
