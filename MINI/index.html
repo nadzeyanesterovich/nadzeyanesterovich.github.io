@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free 3-day mini-course for designers · NProject Studio</title>
+<meta name="description" content="How to feel like a senior designer without ever working under one. Three short videos, one a day. Free.">
+<meta property="og:title" content="How to feel like a senior designer without ever working under one">
+<meta property="og:description" content="Free 3-day mini-course by Nadya Nesterovich, NProject Studio.">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0f1015;--dark:#0b0c10;--bg:#f0f1fa;--bg2:#e6e8f6;--grey:#5d5f6e;--soft:#e2e4ef;--white:#fff;--blue:#1a2ffb;
+    --sans:Satoshi,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{overflow-x:hidden;scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.45;overflow-x:hidden}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .pillbtn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px;border-radius:999px;font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:background .2s,color .2s;white-space:nowrap}
+  .pillbtn:after{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+  .pillbtn.sm{height:44px;padding:0 16px}
+  .pb-white{background:var(--white);color:var(--ink)}.pb-white:hover{background:var(--blue);color:#fff}
+  .pb-ink{background:var(--ink);color:#fff}.pb-ink:hover{background:var(--blue)}
+  .pb-soft{background:var(--soft);color:var(--ink)}.pb-soft:hover{background:var(--ink);color:#fff}
+  header{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:28px 72px}
+  .logo{width:44px;display:block;color:#fff}.logo svg{width:100%;fill:currentColor;display:block}
+  .hright{display:flex;gap:8px}
+
+  .hero{background:var(--dark);color:#fff;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+  .hero .inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding:140px 72px 60px 30.8%}
+  .hero h1{font-weight:500;font-size:clamp(40px,3.8vw,58px);line-height:1.02;letter-spacing:-.03em;max-width:12em}
+  .hero .lede{color:rgba(255,255,255,.78);font-size:clamp(17px,1.25vw,19px);line-height:1.4;max-width:27em;margin-top:22px}
+  .ctas{display:flex;gap:22px;align-items:center;margin-top:30px;flex-wrap:wrap}
+  .ulink{font-family:var(--mono);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#fff;text-decoration:none;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.5)}
+  .ulink:hover{border-color:#fff}
+  .fine{color:rgba(255,255,255,.5);font-size:13.5px;margin-top:22px;max-width:30em}
+  .note{display:flex;gap:12px;align-items:flex-start;background:var(--blue);color:#fff;border-radius:20px 20px 20px 6px;padding:16px 18px;max-width:400px}
+  .note img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
+  .note .who{font-size:13.5px;font-weight:700;margin-bottom:2px}.note .who span{font-weight:400;opacity:.75;margin-left:6px}
+  .note p{font-size:15.5px;line-height:1.42}
+  .hero .note{position:absolute;right:72px;top:46%;transform:rotate(2deg)}
+  .marks{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;align-items:center;padding:0 72px 30px;color:rgba(255,255,255,.75);font-family:var(--mono);font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+  .marks span{text-align:center}.marks span:first-child{text-align:left}.marks span:last-child{text-align:right}
+
+  .sec{padding:96px 72px}
+  .h2{font-weight:500;font-size:clamp(34px,3.6vw,54px);line-height:1.03;letter-spacing:-.03em;max-width:15em}
+  .lede2{color:var(--grey);font-size:18px;margin-top:14px;max-width:32em}
+
+  .days{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:40px}
+  .day{background:var(--white);border-radius:28px;padding:28px 28px 30px;display:flex;flex-direction:column}
+  .day .d{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--blue)}
+  .day h3{font-weight:500;font-size:24px;line-height:1.12;letter-spacing:-.02em;margin-top:16px}
+  .day p{color:var(--grey);font-size:16px;line-height:1.45;margin-top:12px}
+  .day ul{list-style:none;margin-top:auto;padding-top:20px;display:grid;gap:8px}
+  .day li{font-size:15px;line-height:1.38;padding-left:16px;position:relative}
+  .day li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+
+  .band{background:var(--blue);color:#fff}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:40px}
+  .facts .v{font-weight:500;font-size:clamp(52px,5.4vw,84px);letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+  .facts p{font-size:17px;line-height:1.42;margin-top:14px;color:rgba(255,255,255,.88);max-width:20em}
+  .facts .src{display:block;font-size:13px;color:rgba(255,255,255,.6);margin-top:10px}
+
+  .forwho{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+  .col{border-radius:28px;padding:30px}
+  .col.yes{background:var(--white)}
+  .col.no{background:var(--bg2)}
+  .col h3{font-weight:500;font-size:22px;letter-spacing:-.02em}
+  .col ul{list-style:none;margin-top:16px;display:grid;gap:12px}
+  .col li{font-size:17px;line-height:1.4;padding-left:28px;position:relative}
+  .col.yes li:before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--blue)}
+  .col.no li{color:var(--grey)}
+  .col.no li:before{content:"";position:absolute;left:0;top:11px;width:14px;height:2px;background:var(--grey)}
+
+  .about{display:grid;grid-template-columns:320px minmax(0,1fr);gap:56px;align-items:center}
+  .about img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;display:block}
+  .about p{font-size:clamp(19px,1.6vw,23px);line-height:1.38;letter-spacing:-.01em;margin-top:18px;max-width:30em}
+  .about .brands{font-size:15px;color:var(--grey);margin-top:22px}
+
+  .join{background:var(--dark);color:#fff;border-radius:32px;margin:0 72px 72px;padding:56px;display:grid;grid-template-columns:minmax(0,1fr) 520px;gap:56px;align-items:start}
+  .join .lede2{color:rgba(255,255,255,.72)}
+  .form{display:grid;gap:10px}
+  .form label{display:block;font-size:14px;color:rgba(255,255,255,.7);margin:8px 0 6px}
+  .form .opt{opacity:.6}
+  .form input,.form select,.form textarea{width:100%;border:0;background:var(--white);color:var(--ink);border-radius:999px;height:54px;padding:0 22px;font-size:16.5px;outline:none;box-shadow:inset 0 0 0 1.5px transparent}
+  .form textarea{border-radius:24px;height:96px;padding:16px 22px;resize:vertical;line-height:1.4}
+  .form select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 26px) 24px,calc(100% - 20px) 24px;background-size:6px 6px;background-repeat:no-repeat}
+  .form input:focus,.form select:focus,.form textarea:focus{box-shadow:inset 0 0 0 2px var(--blue)}
+  .form input::placeholder,.form textarea::placeholder{color:#a3a5b3}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.4}
+  .consent input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--blue)}
+  .form .pillbtn{margin-top:12px;justify-self:start}
+  .err{color:#ff7a7e;font-size:14px;min-height:20px}
+  .success{display:none}
+  .success h3{font-weight:500;font-size:clamp(40px,4vw,60px);letter-spacing:-.03em;line-height:1}
+  .success p{color:rgba(255,255,255,.78);font-size:17px;margin-top:14px;max-width:26em}
+  .success .pillbtn{margin-top:26px}
+  footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:0 72px 40px;color:var(--grey);font-size:13px}
+
+
+  /* 3D letters from nlaunch.site */
+  .h3d{position:absolute;inset:0;z-index:0}
+  .n-hero3d{position:absolute;inset:0}
+  .n-hero3d canvas{display:block;width:100%;height:100%}
+  .hero .inner,.hero .marks{position:relative;z-index:1;pointer-events:none}
+  .hero .inner a,.hero .inner button,.hero .note{pointer-events:auto}
+  .hero h1,.hero .lede,.hero .fine{text-shadow:0 2px 24px rgba(11,12,16,.55)}
+  @media(max-width:1000px){
+    header{padding:22px}
+    .hero .inner{padding:120px 22px 40px}
+    .hero .note{position:static;transform:none;margin-top:32px}
+    .marks{grid-template-columns:1fr 2fr 1fr;padding:0 22px 22px;font-size:12px}
+    .marks span:nth-child(2),.marks span:nth-child(4){display:none}
+    .sec{padding:64px 18px}
+    .days,.facts,.forwho{grid-template-columns:1fr}
+    .facts{gap:36px}
+    .about{grid-template-columns:1fr;gap:24px}
+    .about img{max-width:260px}
+    .join{margin:0 12px 32px;padding:32px 20px;grid-template-columns:1fr;gap:28px}
+    footer{padding:0 22px 36px}
+    .hright .pb-soft{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="https://www.nlaunch.site" aria-label="NProject Studio"><svg viewBox="0 0 225 177" aria-hidden="true"><path d="M2.786 103C-12.124 132.5 36.62 174 58.786 175c0 0 43.416-69 62-101.5C139.371 41 88.12.667 65.287 0c0 0-47.59 73.5-62.5 103Z"/><path d="M102.482 105c-14.91 29.5 33.834 71 56 72 0 0 43.416-69 62.001-101.5C239.067 43 187.816 2.667 164.983 2c0 0-47.59 73.5-62.501 103Z"/></svg></a>
+  <div class="hright"><a class="pillbtn sm pb-soft" href="/TEST">Take the test</a><a class="pillbtn sm pb-white" href="#join">Save my seat</a></div>
+</header>
+
+<section class="hero">
+  <div class="h3d" id="hero3d"></div>
+  <div class="inner">
+    <div id="hero-text">
+    <h1>How to feel like a senior designer without ever working under one</h1>
+    <p class="lede">Three short videos, one a day. By day three you'll know what clients actually pay for, how to make their business stand out, and what to say so a $1,000+ price sounds obvious.</p>
+    <div class="ctas"><a class="pillbtn pb-white" href="#join">Save my free seat</a><a class="ulink" href="#days">What's inside</a></div>
+    <p class="fine">By Nadya Nesterovich, founder of NProject Studio. Our team has worked on projects for Audi, Porsche, Cartier, Rolex, Sony Pictures, Pixar, etc.</p>
+    </div>
+    <div class="note">
+      <img src="/MINI/portrait.jpg" alt="">
+      <div><div class="who">Nadya<span>just now</span></div><p>After uni I thought I needed years under a senior to feel confident. I didn't. I needed to know what clients actually pay for.</p></div>
+    </div>
+  </div>
+  <div class="marks"><span>+</span><span>+</span><span>3 days, free, in December</span><span>+</span><span>+</span></div>
+</section>
+
+<section class="sec" id="days">
+  <h2 class="h2">Three days. One short video a day.</h2>
+  <div class="days">
+    <article class="day">
+      <span class="d">Day 1</span>
+      <h3>Why clients pay $3,000 for the website you'd sell for $300</h3>
+      <p>They don't pay for the design. They pay for more income. You'll see the moment the price is really decided, long before you name it.</p>
+      <ul><li>What a client sees before they read a single word</li><li>How to find where a business is losing money</li><li>A 5-minute test you can run on any website tonight</li></ul>
+    </article>
+    <article class="day">
+      <span class="d">Day 2</span>
+      <h3>A banana sold for $6.2 million. Here's what it teaches about your next project</h3>
+      <p>People pay for the idea, not the craft. That's the part AI can't do, and it's learnable.</p>
+      <ul><li>How two meanings in one image make a logo worth paying for</li><li>How to find what makes a client different from ten identical sites</li><li>Why not every site needs a "wow"</li></ul>
+    </article>
+    <article class="day">
+      <span class="d">Day 3</span>
+      <h3>What to say on a call so a $1,000+ price sounds obvious</h3>
+      <p>From the first message to the payment, step by step, the way I run calls in my studio.</p>
+      <ul><li>How to review a site against international standards</li><li>How to build the price from the problems you found</li><li>Three yeses before you name the number</li></ul>
+    </article>
+  </div>
+</section>
+
+<section class="sec band">
+  <h2 class="h2">You're not losing clients because of your design.</h2>
+  <div class="facts">
+    <div><div class="v">70/100</div><p>online shoppers leave without paying, and the checkout design is often the only reason. That's money you can show a client on the first call.</p><span class="src">Baymard Institute, 14 years of usability tests</span></div>
+    <div><div class="v">32→84%</div><p>chose the expensive plan after one extra option was added, an option nobody bought. That's why you never send a single price.</p><span class="src">Dan Ariely, The Economist pricing test</span></div>
+    <div><div class="v">$6.2M</div><p>for a banana taped to a wall. Nobody paid for the banana. They paid for the idea, and that's the part clients still pay a human for.</p><span class="src">Maurizio Cattelan, "Comedian", Sotheby's, 2024</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2 class="h2">For designers who are good and still underpaid.</h2>
+  <div class="forwho">
+    <div class="col yes"><h3>This is for you if</h3><ul><li>You design with AI, or you're self-taught without a degree</li><li>You charge $300–800 and know your work is worth more</li><li>You freeze when a client asks "how much?"</li><li>You think you need years under a senior to feel confident</li></ul></div>
+    <div class="col no"><h3>Probably not for you if</h3><ul><li>You're looking for Figma or software tutorials</li><li>You want a promise of a specific income</li><li>You already sell $5,000+ projects with ease</li></ul></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:24px">
+  <div class="about">
+    <img src="/MINI/portrait.jpg" alt="Nadya Nesterovich">
+    <div>
+      <h2 class="h2">Hi, I'm Nadya.</h2>
+      <p>Founder of NProject Studio, 8 years in design. Today I run a studio with clients on three continents. Everything in this mini-course is what I use on my own calls.</p>
+      <div class="brands">My team has worked on projects for Audi, Porsche, Cartier, Rolex, Sony Pictures, Pixar, etc.</div>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join">
+  <div id="jtext">
+    <h2 class="h2">Save your free seat.</h2>
+    <p class="lede2">Day 1 lands in your inbox when we start in December. Tell me a little about you, so I can make it useful.</p>
+  </div>
+  <div>
+    <form class="form" id="f" novalidate>
+      <div><label for="name">First name</label><input id="name" autocomplete="given-name" placeholder="Your name"></div>
+      <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@email.com" required></div>
+      <div><label for="niche">What do you design?</label><input id="niche" placeholder="Websites, branding, apps"></div>
+      <div><label for="price">What do you charge per project right now?</label>
+        <select id="price"><option value="">Choose one</option><option>Under $300</option><option>$300–800</option><option>$800–2,000</option><option>$2,000+</option><option>No paid clients yet</option></select></div>
+      <div><label for="q">Your biggest question about clients or pricing <span class="opt">(optional)</span></label><textarea id="q" placeholder="One line is enough. I read every answer."></textarea></div>
+      <label class="consent"><input id="ok" type="checkbox" checked><span>Send me the mini-course and one email a week from Nadya. Unsubscribe in one click.</span></label>
+      <button class="pillbtn pb-white" id="go" type="submit">Save my free seat</button>
+      <div class="err" id="err"></div>
+    </form>
+    <div class="success" id="success">
+      <h3>You're in.</h3>
+      <p>Day 1 lands in your inbox in December. Drag my email to Primary, so it doesn't end up in Promotions.</p>
+      <p>While you wait: find out where you're losing clients right now.</p>
+      <a class="pillbtn pb-white" id="testlink" href="/TEST">Take the 3-minute test</a>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 NProject Studio</span><span>Free mini-course. Unsubscribe anytime.</span></footer>
+
+<script>
+  const ACTION='https://assets.mailerlite.com/jsonp/2727971/forms/205389988640065179/subscribe';
+  const $=id=>document.getElementById(id);
+  const qs=new URLSearchParams(location.search);
+  const pre=qs.get('email'); if(pre&&pre.indexOf('@')>0&&pre.indexOf('{$')<0)$('email').value=pre;
+  const pn=qs.get('name'); if(pn&&pn.indexOf('{$')<0)$('name').value=pn;
+
+  $('f').addEventListener('submit',async e=>{
+    e.preventDefault();$('err').textContent='';
+    const email=$('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$('err').textContent='That email doesn\'t look right. Check it and try again.';return}
+    if(!$('ok').checked){$('err').textContent='Tick the box so I can send you the course.';return}
+    const p=new URLSearchParams();p.append('fields[email]',email);
+    const v=id=>$(id).value.trim();
+    if(v('name'))p.append('fields[name]',v('name'));
+    if(v('niche'))p.append('fields[design_niche]',v('niche'));
+    if(v('price'))p.append('fields[project_price]',v('price'));
+    if(v('q'))p.append('fields[biggest_question]',v('q'));
+    p.append('ml-submit','1');p.append('anticsrf','true');
+    const go=$('go');go.disabled=true;go.textContent='Saving';
+    try{
+      const r=await fetch(ACTION,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()});
+      let j={};try{j=await r.json()}catch(_){j={success:r.ok}}
+      if(j.success===false)throw new Error('fail');
+      $('f').style.display='none';$('success').style.display='block';
+      $('jtext').querySelector('.lede2').textContent='See you in December.';
+      $('testlink').href='/TEST?email='+encodeURIComponent(email);
+    }catch(_){$('err').textContent='Something went wrong. Try again in a minute.'}
+    finally{go.disabled=false;go.textContent='Save my free seat'}
+  });
+</script>
+<script type="module" src="/MINI/letters.js"></script>
+</body>
+</html>
