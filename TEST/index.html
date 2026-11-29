@@ -66,6 +66,13 @@
   .marks span{text-align:center}
   .marks span:first-child{text-align:left}.marks span:last-child{text-align:right}
 
+  .h3d{position:absolute;inset:0;z-index:0}
+  .n-hero3d{position:absolute;inset:0}
+  .n-hero3d canvas{display:block;width:100%;height:100%}
+  .hero .inner,.hero .marks{position:relative;z-index:1;pointer-events:none}
+  .hero .inner a,.hero .inner button,.hero .note{pointer-events:auto}
+  .hero h1,.hero .lede,.hero .fine{text-shadow:0 2px 24px rgba(11,12,16,.55)}
+  .lastnote{margin-top:22px;max-width:560px}
   /* light screens */
   .page{padding:130px 72px 100px}
   .qpage{min-height:100vh;padding:104px 72px 40px;display:flex;flex-direction:column}
@@ -106,8 +113,14 @@
   .side{opacity:1;transform:none;pointer-events:auto}
   .side .note.wait{background:var(--white);color:var(--grey)}
   .side .note.wait .who{color:var(--ink)}
-  .side #next{visibility:hidden}
-  .side.show #next{visibility:visible}
+  .back{font-size:15px;color:var(--grey);padding:6px 0}
+  .back:hover{color:var(--ink)}
+  .back[hidden]{display:none}
+  .opt.sel{background:var(--ink);color:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-width:520px}
+  .chip{height:36px;padding:0 14px;border-radius:999px;background:var(--soft);font-size:14.5px;color:var(--ink);transition:background .15s,color .15s}
+  .chip:hover{background:var(--ink);color:#fff}
+  .chip.on{background:var(--blue);color:#fff}
 
   /* calculator */
   .cgrid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:56px;align-items:start;margin-top:8px}
@@ -168,18 +181,15 @@
     .marks span:nth-child(2),.marks span:nth-child(4){display:none}
     .page{padding:110px 22px 70px}
     .qpage,.calcpage,.res{padding:88px 18px 32px}
-    .qpage{min-height:0;padding-bottom:300px}
+    .qpage{min-height:0;padding-bottom:40px}
     .qtop{margin-bottom:16px;flex-wrap:wrap;gap:10px}
     .dots i{width:12px}
     .qgrid,.cgrid{grid-template-columns:1fr;gap:20px}
     .qtext{font-size:27px}
     .opts{grid-template-columns:1fr;gap:8px;margin-top:20px}
     .opt{min-height:0;padding:15px 18px;font-size:16px;border-radius:18px}
-    .side{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--bg);padding:14px 16px 18px;border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(15,16,21,.14);transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-    .side.show{transform:none}
     .side .note{max-width:none}
     .side .note p{font-size:15px}
-    .side #next{width:100%;justify-content:center;margin-top:12px}
     .bento{grid-template-columns:1fr}
     .c-diag,.c-money,.c-skill,.c-mini{grid-column:auto;grid-row:auto}
     .c{padding:24px 22px;border-radius:24px}
@@ -192,6 +202,7 @@
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head>
 <body class="dark-top">
 <div class="progress" id="bar"></div>
@@ -202,11 +213,14 @@
 
 <section class="screen on" id="s-intro">
   <div class="hero">
+    <div class="h3d" id="hero3d"></div>
     <div class="inner">
+      <div id="hero-text">
       <h1>Where are you losing clients?</h1>
       <p class="lede">Twelve questions about how you show your work and how you sell it. Find the step where clients slip away, what it costs you each month, and the first thing to fix.</p>
       <div class="ctas"><button class="pillbtn pb-white" id="start">Start the test</button></div>
       <p class="fine">Made by Nadya Nesterovich, founder of NProject Studio. Our team has worked on projects for Audi, Porsche, Cartier, Rolex, Sony Pictures, Pixar, etc.</p>
+      </div>
       <div class="note">
         <img src="/TEST/portrait.jpg" alt="">
         <div><div class="who">Nadya<span>just now</span></div><p>After every answer I'll leave you a note like this one. Most designers have never heard these.</p></div>
@@ -218,7 +232,7 @@
 
 <section class="screen" id="s-q">
   <div class="qpage">
-    <div class="qtop"><b id="qn"></b><span class="dots" id="dots"></span><span id="qpart"></span></div>
+    <div class="qtop"><button class="back" id="back" type="button">← Back</button><b id="qn"></b><span class="dots" id="dots"></span><span id="qpart"></span></div>
     <div class="qgrid">
       <div>
         <h2 class="qtext" id="qtext"></h2>
@@ -229,7 +243,6 @@
           <img src="/TEST/portrait.jpg" alt="">
           <div><div class="who">Nadya<span id="qwhen">waiting</span></div><p id="facttext"></p><span class="src" id="factsrc"></span></div>
         </div>
-        <button class="pillbtn pb-ink" id="next">Next question</button>
       </div>
     </div>
   </div>
@@ -248,12 +261,13 @@
 
 <section class="screen" id="s-num">
   <div class="calcpage">
-    <h2 class="h2" style="max-width:14em">Three numbers, and you'll see what this costs you each month.</h2>
+    <div class="note lastnote" id="lastnote"><img src="/TEST/portrait.jpg" alt=""><div><div class="who">Nadya<span>on your last answer</span></div><p id="lastfact"></p></div></div>
+    <h2 class="h2" style="max-width:14em;margin-top:28px">Three numbers, and you'll see what this costs you each month.</h2>
     <div class="cgrid">
       <div>
-        <div class="field"><label for="n1">Client requests you get per month</label><input id="n1" type="number" min="0" inputmode="numeric" placeholder="6"></div>
-        <div class="field"><label for="n2">Your average project price, in dollars</label><input id="n2" type="number" min="0" inputmode="numeric" placeholder="600"></div>
-        <div class="field"><label for="n3">Out of ten requests, how many pay you</label><input id="n3" type="number" min="0" max="10" inputmode="numeric" placeholder="2"></div>
+        <div class="field"><label for="n1">Client requests you get per month</label><input id="n1" type="text" inputmode="numeric" autocomplete="off" placeholder="6"><div class="chips"><button type="button" class="chip" data-for="n1" data-v="2">2</button><button type="button" class="chip" data-for="n1" data-v="5">5</button><button type="button" class="chip" data-for="n1" data-v="10">10</button><button type="button" class="chip" data-for="n1" data-v="20">20</button></div></div>
+        <div class="field"><label for="n2">Your average project price, in dollars</label><input id="n2" type="text" inputmode="numeric" autocomplete="off" placeholder="600"><div class="chips"><button type="button" class="chip" data-for="n2" data-v="300">$300</button><button type="button" class="chip" data-for="n2" data-v="500">$500</button><button type="button" class="chip" data-for="n2" data-v="1000">$1,000</button><button type="button" class="chip" data-for="n2" data-v="2000">$2,000</button><button type="button" class="chip" data-for="n2" data-v="5000">$5,000</button></div></div>
+        <div class="field"><label for="n3">Out of ten requests, how many pay you</label><input id="n3" type="text" inputmode="numeric" autocomplete="off" placeholder="2"><div class="chips"><button type="button" class="chip" data-for="n3" data-v="1">1</button><button type="button" class="chip" data-for="n3" data-v="2">2</button><button type="button" class="chip" data-for="n3" data-v="3">3</button><button type="button" class="chip" data-for="n3" data-v="5">5</button></div></div>
       </div>
       <div class="answer" id="answer" aria-live="polite">
         <div class="empty" id="aempty">Type your numbers on the left. Your answer shows up here as you type.</div>
@@ -366,30 +380,30 @@ function renderQ(){
   const q=Q[i];show('s-q');
   $('qn').textContent='Question '+(i+1)+' of 12';$('qpart').textContent=q.p===1?'How clients see your value':'How you sell it';
   $('dots').innerHTML=Q.map((_,k)=>'<i class="'+(k<i?'done':k===i?'now':'')+'"></i>').join('');
-  $('qnote').classList.add('wait');$('qwhen').textContent='waiting';$('facttext').textContent='Pick the answer closest to what you do now. Then I\'ll tell you something most designers don\'t know.';$('factsrc').textContent='';
+  $('back').hidden=i===0;
   $('qtext').textContent=q.t;
   const o=$('opts');o.innerHTML='';o.classList.remove('locked');
   q.o.forEach((txt,k)=>{const b=document.createElement('button');b.className='opt';b.innerHTML='<span class="k">0'+(k+1)+'</span><span></span>';b.lastChild.textContent=txt;b.onclick=()=>pick(k,b);o.appendChild(b)});
-  $('side').classList.remove('show');
+  const prev=Q[i-1];
+  if(prev){$('qnote').classList.remove('wait');$('qwhen').textContent='on your last answer';$('facttext').textContent=prev.f;$('factsrc').textContent=prev.s||''}
+  else{$('qnote').classList.add('wait');$('qwhen').textContent='just now';$('facttext').textContent='Pick the answer closest to what you do now. After each one I\'ll leave you a note here with something most designers don\'t know.';$('factsrc').textContent=''}
   $('bar').style.width=(i/12*100)+'%';
 }
+let busy=false;
 function pick(k,b){
-  const o=$('opts');if(o.classList.contains('locked'))return;
-  o.classList.add('locked');b.classList.add('sel');
+  if(busy)return;busy=true;
+  $('opts').classList.add('locked');b.classList.add('sel');
   const q=Q[i];ans[i]=q.w?q.w[k]:k;
-  $('facttext').textContent=q.f;$('factsrc').textContent=q.s||'';$('qnote').classList.remove('wait');$('qwhen').textContent='just now';
-  $('side').classList.add('show');
   $('bar').style.width=((i+1)/12*100)+'%';
-  if(window.innerWidth<1000)setTimeout(()=>b.scrollIntoView({behavior:'smooth',block:'center'}),80);
+  setTimeout(()=>{busy=false;i++;if(i===6&&!email){show('s-email');return}if(i<12)renderQ();else{$('lastfact').textContent=Q[11].f;show('s-num');live()}},320);
 }
+$('back').onclick=()=>{if(i>0){i--;renderQ()}};
 document.addEventListener('keydown',e=>{
   if(!$('s-q').classList.contains('on'))return;
   const n=parseInt(e.key);const btns=$('opts').children;
   if(n>=1&&n<=4&&btns[n-1])btns[n-1].click();
-  if(e.key==='Enter'&&$('side').classList.contains('show'))$('next').click();
 });
 $('start').onclick=()=>{i=0;ans=[];renderQ()};
-$('next').onclick=()=>{i++; if(i===6&&!email){show('s-email');return} if(i<12)renderQ(); else show('s-num')};
 $('unlock').onclick=()=>{
   const v=$('email').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){$('eerr').textContent='That email doesn\'t look right. Check it and try again.';return}
@@ -407,7 +421,7 @@ function result(withNums){
   $('rstep').textContent='Where you lose the most: '+d.step;
   $('rname').textContent=d.name;$('rwhy').textContent=d.why;$('rtodo').textContent=d.todo;$('ptext').textContent=PROMPT.replace('{focus}',d.focus);
   $('vval').textContent=r.value;$('sval').textContent=r.sales;
-  const n1=+$('n1').value,n2=+$('n2').value,n3=Math.min(10,+$('n3').value);
+  const n1=num('n1'),n2=num('n2'),n3=Math.min(10,num('n3'));
   const has=withNums&&n1>0&&n2>0;
   if(has){const c=calc();$('m1').textContent=fmt(c.now);$('m2').textContent='+'+fmt(c.more);$('m3').textContent='+'+fmt(c.pay)}
   $('mrow').style.display=has?'grid':'none';$('nomoney').style.display=has?'none':'block';
@@ -417,9 +431,12 @@ function result(withNums){
   setTimeout(()=>{$('vfill').style.width=r.value+'%';$('sfill').style.width=r.sales+'%'},250);
   send({test_result:d.name,value_score:r.value,sales_score:r.sales,requests:n1||'',project_price:n2?('$'+n2):'',close_rate:n3||''});
 }
-function calc(){const n1=+$('n1').value,n2=+$('n2').value,n3=Math.min(10,Math.max(0,+$('n3').value));const now=n1*n2*(n3/10);return{ok:n1>0&&n2>0,now,more:n1*n2*0.1,pay:now*0.2}}
+function num(id){return +($(id).value.replace(/[^0-9]/g,''))||0}
+function calc(){const n1=num('n1'),n2=num('n2'),n3=Math.min(10,num('n3'));const now=n1*n2*(n3/10);return{ok:n1>0&&n2>0,now,more:n1*n2*0.1,pay:now*0.2}}
 function live(){const c=calc();$('aempty').style.display=c.ok?'none':'block';$('afull').style.display=c.ok?'block':'none';if(c.ok){$('a1').textContent=fmt(c.now);$('a2').textContent='+'+fmt(c.more);$('a3').textContent='+'+fmt(c.pay)}}
-['n1','n2','n3'].forEach(k=>$(k).addEventListener('input',live));
+['n1','n2','n3'].forEach(k=>$(k).addEventListener('input',()=>{$(k).value=$(k).value.replace(/[^0-9]/g,'');if(k==='n3'&&+$(k).value>10)$(k).value='10';markChips();live()}));
+function markChips(){document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',$(c.dataset.for).value===c.dataset.v))}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$(c.dataset.for).value=c.dataset.v;markChips();live()});
 $('addnums').onclick=()=>{show('s-num');live()};
 $('show').onclick=()=>result(true);
 $('skip').onclick=()=>result(false);
@@ -433,5 +450,6 @@ function send(extra){
   fetch(ACTION,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:p.toString()}).catch(()=>{});
 }
 </script>
+<script type="module" src="/TEST/letters.js"></script>
 </body>
 </html>
